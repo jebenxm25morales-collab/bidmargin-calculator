@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BidMargin Pro — Free 2027 Contractor Markup, Margin &amp; Labor Burden Calculator</title>
+<style>
+  :root { --navy: #1B365D; --slate: #2C4D75; --bg: #F4F7FA; --card: #FFFFFF; --green: #137333; --red: #C5221F; --muted: #57606A; --border: #D0D7DE; }
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { margin: 0; background: var(--bg); color: #1F2328; line-height: 1.5; }
+  header { background: var(--navy); color: #fff; padding: 36px 20px; text-align: center; }
+  header h1 { margin: 0 0 8px; font-size: 28px; }
+  header p { margin: 0 auto; max-width: 660px; color: #DCE6F1; font-size: 16px; }
+  .wrap { max-width: 960px; margin: -24px auto 48px; padding: 0 16px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+  h2 { margin: 0 0 16px; font-size: 18px; color: var(--navy); }
+  label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-top: 12px; }
+  input { width: 100%; padding: 10px 12px; margin-top: 4px; border: 1px solid var(--border); border-radius: 8px; font-size: 15px; background: #F8FBFF; }
+  .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+  .kpi { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+  .kpi .lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+  .kpi .val { font-size: 22px; font-weight: 800; color: var(--navy); margin-top: 4px; }
+  .kpi.good .val { color: var(--green); }
+  .kpi.bad .val { color: var(--red); }
+  .alert { margin-top: 16px; padding: 14px; border-radius: 10px; font-size: 14px; background: #E8F1FC; border: 1px solid #B6D4FE; color: #084298; }
+  .cta { margin-top: 24px; background: var(--navy); color: #fff; border-radius: 12px; padding: 28px; text-align: center; }
+  .cta h3 { margin: 0 0 8px; font-size: 22px; }
+  .cta p { margin: 0 auto 18px; max-width: 640px; color: #DCE6F1; }
+  .btn { display: inline-block; background: #2EA043; color: #fff; font-weight: 700; text-decoration: none; padding: 14px 26px; border-radius: 8px; font-size: 16px; }
+  .btn:hover { background: #238636; }
+  footer { text-align: center; color: var(--muted); font-size: 13px; padding: 16px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>BidMargin Pro — 2027 Contractor Bid &amp; Profit Calculator</h1>
+  <p>Stop confusing markup with margin. Plug in your job costs, labor burden, and overhead to see the real profit left in your pocket — before you send the quote.</p>
+</header>
+<div class="wrap">
+  <div class="grid">
+    <div class="card">
+      <h2>1. Enter Your Job Numbers</h2>
+      <label>Direct Materials &amp; Equipment ($)</label>
+      <input id="mat" type="number" value="4800" min="0" step="50" />
+      <label>Crew Field Hours (Total)</label>
+      <input id="hrs" type="number" value="48" min="0" step="1" />
+      <label>Average Base Wage ($/hr)</label>
+      <input id="wage" type="number" value="32" min="0" step="1" />
+      <label>Labor Burden % (Payroll Tax + Workers Comp + Truck/Benefits)</label>
+      <input id="burden" type="number" value="30" min="0" step="1" />
+      <label>Subcontractor &amp; Permit Costs ($)</label>
+      <input id="subs" type="number" value="1800" min="0" step="50" />
+      <label>Your Markup on Direct Cost (%)</label>
+      <input id="markup" type="number" value="30" min="0" step="1" />
+      <label>Company Overhead Allocation (% of Revenue)</label>
+      <input id="overhead" type="number" value="12" min="0" step="1" />
+    </div>
+    <div class="card">
+      <h2>2. Your Real Profit Breakdown</h2>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="lbl">Loaded Labor Cost</div><div class="val" id="oLabor">$0</div></div>
+        <div class="kpi"><div class="lbl">Total Direct Cost</div><div class="val" id="oDirect">$0</div></div>
+        <div class="kpi"><div class="lbl">Client Quote Price</div><div class="val" id="oQuote">$0</div></div>
+        <div class="kpi"><div class="lbl">Gross Margin %</div><div class="val" id="oGM">0%</div></div>
+        <div class="kpi good" id="kNet"><div class="lbl">True Net Profit ($)</div><div class="val" id="oNet">$0</div></div>
+        <div class="kpi good" id="kNM"><div class="lbl">True Net Margin %</div><div class="val" id="oNM">0%</div></div>
+      </div>
+      <div class="alert" id="oInsight">Adjust any field on the left to test your real 2027 job margin.</div>
+    </div>
+  </div>
+  <div class="cta">
+    <h3>Want the Full 10-Tab Excel &amp; Google Sheets Job-Costing System?</h3>
+    <p>Includes Bid Estimator, Print-Ready Client Proposal (hides your costs), Live Budget-vs-Actual Job Costing, Change Order Log, Crew Timesheet, Progress Invoicing, and 30 Trade Rate Assemblies. No macros. No monthly subscription.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:16px;">
+      <a class="btn" href="https://whop.com/checkout/plan_eVK2bLeY8Yz4t" target="_blank" rel="noopener">Get Core System — $49</a>
+      <a class="btn" style="background:#1F6FEB;" href="https://whop.com/checkout/plan_vMJXcDYi93N6p" target="_blank" rel="noopener">Get Pro Bundle — $99 (Most Popular)</a>
+      <a class="btn" style="background:#6E40C9;" href="https://whop.com/checkout/plan_zNQs6IVKULctK" target="_blank" rel="noopener">Done-For-You 2027 Setup — $299</a>
+    </div>
+    <p style="margin-top:14px;font-size:13px;"><a href="https://whop.com/bidmargin-pro/" target="_blank" rel="noopener" style="color:#DCE6F1;">View full BidMargin Pro storefront on Whop &rarr;</a></p>
+  </div>
+</div>
+<footer>&copy; 2026–2027 BidMargin Pro &middot; Runs 100% locally in your browser &middot; No data collected</footer>
+<script>
+const $ = id => document.getElementById(id);
+const fmt = n => "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+function calc() {
+  const mat = +$("mat").value || 0;
+  const hrs = +$("hrs").value || 0;
+  const wage = +$("wage").value || 0;
+  const burden = (+$("burden").value || 0) / 100;
+  const subs = +$("subs").value || 0;
+  const markup = (+$("markup").value || 0) / 100;
+  const oh = (+$("overhead").value || 0) / 100;
+
+  const loadedRate = wage * (1 + burden);
+  const labor = hrs * loadedRate;
+  const direct = mat + labor + subs;
+  const quote = direct * (1 + markup);
+  const grossProfit = quote - direct;
+  const gm = quote > 0 ? (grossProfit / quote) : 0;
+  const overheadAmt = quote * oh;
+  const net = grossProfit - overheadAmt;
+  const nm = quote > 0 ? (net / quote) : 0;
+
+  $("oLabor").textContent = fmt(labor);
+  $("oDirect").textContent = fmt(direct);
+  $("oQuote").textContent = fmt(quote);
+  $("oGM").textContent = (gm * 100).toFixed(1) + "%";
+  $("oNet").textContent = fmt(net);
+  $("oNM").textContent = (nm * 100).toFixed(1) + "%";
+
+  const isHealthy = nm >= 0.15;
+  $("kNet").className = "kpi " + (net > 0 ? "good" : "bad");
+  $("kNM").className = "kpi " + (isHealthy ? "good" : "bad");
+
+  const neededMarkupFor20Net = (1 / (1 - (0.20 + oh)) - 1) * 100;
+  $("oInsight").innerHTML =
+    "<strong>Reality Check:</strong> A <strong>" + (markup*100).toFixed(0) + "% markup</strong> only gives you a <strong>" +
+    (gm*100).toFixed(1) + "% gross margin</strong> — and after " + (oh*100).toFixed(0) + "% overhead (" + fmt(overheadAmt) +
+    "), your true net margin is <strong>" + (nm*100).toFixed(1) + "%</strong>. " +
+    (isHealthy ? "Solid pricing!" : "To hit a healthy 20% net margin with this overhead, you need a <strong>" + neededMarkupFor20Net.toFixed(1) + "% markup</strong>.");
+}
+document.querySelectorAll("input").forEach(el => el.addEventListener("input", calc));
+calc();
+</script>
+</body>
+</html>
